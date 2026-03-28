@@ -1,0 +1,123 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMaster.master.cs" Inherits="PrimeTime.AdminMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>PrimeTime Admin Panel</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        /* --- GLOBAL RESETS --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f6f9; /* Very light grey */
+            color: #333; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+        
+        form#form1 { display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Content Wrapper */
+        .content-wrapper { 
+            flex: 1; 
+            padding: 40px 20px; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            width: 100%; 
+        }
+
+        /* --- NAVBAR (Deep Navy & Silver) --- */
+        .navbar {
+            background-color: #0A192F; /* Deep Navy Blue */
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px; 
+            border-bottom: 3px solid #C0C0C0; /* Silver Line */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #E0E0E0;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+
+        .nav-links a {
+            color: #B0B0B0; /* Light Grey */
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { 
+            color: #FFFFFF; /* White on Hover */
+        }
+        
+        /* Icon spacing */
+        .nav-links a i { margin-right: 5px; }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #0A192F;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto; 
+            font-size: 13px;
+            border-top: 1px solid #1C2D45;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        
+        <%-- ScriptManager for AJAX --%>
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <div class="navbar">
+            <div class="logo"><i class="fas fa-clock"></i> PrimeTime Admin</div>
+            
+            <div class="nav-links">
+                <a href="AdminHome.aspx">Dashboard</a>
+                <a href="AddCategory.aspx">Add Category</a>
+                <a href="AddProduct.aspx">Add Product</a>
+                <a href="EditCategory.aspx">Edit Category</a>
+                <a href="EditProduct.aspx">Edit Product</a>
+                <a href="ViewUsers.aspx">Users</a>
+                <a href="ViewFeedback.aspx">Feedback</a>
+                
+                <a href="Login.aspx"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 PrimeTime Luxury Watches. Admin Panel.</p>
+        </div>
+    </form>
+</body>
+</html>
